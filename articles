@@ -1,4 +1,4 @@
-
+sunk-cost.html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -14,7 +14,7 @@
       <a href="../index.html" class="logo">أثر القرار</a>
       <nav>
         <a href="../index.html">الرئيسية</a>
-        <a href="../index.html#quiz">مقياس التحيز</a>
+        ../index.html#quiz-section
         <a href="../about.html">من نحن</a>
         <a href="../contact.html">اتصل بنا</a>
       </nav>
