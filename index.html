@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أثر القرار | منصة التحليل السلوكي وهندسة اتخاذ القرار</title>
+  <meta name="description" content="منصة تحليلية تفاعلية لتبسيط علم النفس السلوكي والتحيزات الإدراكية واتخاذ القرار اليومي.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo">أثر القرار</a>
+      <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="#quiz-section">مقياس التحيز</a>
+        <a href="about.html">من نحن</a>
+        <a href="contact.html">اتصل بنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>افهم لماذا تختار ما تختاره</h1>
+      <p>نحوّل مفاهيم علم النفس السلوكي والتحيزات الإدراكية إلى شروحات بصرية واضحة وأدوات تفاعلية قصيرة تساعدك على اتخاذ قرارات يومية أكثر وعياً.</p>
+      <a href="#quiz-section" class="btn">ابدأ مقياس التحيز الخفي (دقيقتان)</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- الأداة التفاعلية الأولى -->
+    <section id="quiz-section">
+      <h2 class="section-title">أداة تفاعلية: مقياس التحيز الخفي في قراراتك</h2>
+      <div class="quiz-box">
+        <div id="quiz-container">
+          <div class="quiz-progress" id="quiz-progress">السؤال 1 من 3</div>
+          <div class="quiz-question" id="quiz-question"></div>
+          <div class="quiz-options" id="quiz-options"></div>
+        </div>
+        <div class="quiz-result" id="quiz-result">
+          <h3 id="result-title" style="margin-bottom: 8px; color: #0f4c5c;"></h3>
+          <p id="result-desc" style="margin-bottom: 16px;"></p>
+          <button class="btn" onclick="restartQuiz()">إعادة الاختبار</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- أحدث المقالات -->
+    <section>
+      <h2 class="section-title">أبرز التحليلات السلوكية</h2>
+      <div class="grid-articles">
+        <article class="article-card">
+          <div>
+            <span class="tag">أخطاء التفكير</span>
+            <h3>لماذا نتمسك بقرارات خاطئة؟ شرح عملي لمغالطة التكلفة الغارقة</h3>
+            <p>كيف يدفعنا ما أنفقناه من وقت أو مال في الماضي إلى الاستمرار في خيارات لا تخدم مستقبلنا.</p>
+          </div>
+          <a href="#">قراءة التحليل ←</a>
+        </article>
+
+        <article class="article-card">
+          <div>
+            <span class="tag">اتخاذ القرار</span>
+            <h3>قاعدة الـ 10/10/10 لاتخاذ قرارات أقل ندماً في العمل والبيت</h3>
+            <p>إطار ذهني بسيط يخرجك من ضغط اللحظة لتقييم أثر خياراتك بعد دقائق، أشهر، وسنوات.</p>
+          </div>
+          <a href="#">قراءة التحليل ←</a>
+        </article>
+
+        <article class="article-card">
+          <div>
+            <span class="tag">علم نفس العادات</span>
+            <h3>هندسة البيئة: كيف تغير سلوكك دون الاعتماد على الإرادة وحدها</h3>
+            <p>تعديلات بسيطة في محيطك اليومي تقلل الاحتكاك أمام العادات الجيدة وتزيده أمام المشتتات.</p>
+          </div>
+          <a href="#">قراءة التحليل ←</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="about.html">من نحن</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+        <a href="contact.html">اتصل بنا</a>
+      </div>
+      <p>© 2027 أثر القرار. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script>
+    const questions = [
+      {
+        q: "اشتريت دورة تدريبية مدفوعة، وبعد ساعتين أدركت أنها مملة ولا تضيف لك جديداً. ماذا تفعل؟",
+        options: [
+          { text: "أكملها للنهاية لأنني دفعت ثمنها ولا أريد خسارة المال.", bias: "sunk" },
+          { text: "أتوقف فوراً وأستثمر وقتي في مصدر أفضل.", bias: "balanced" },
+          { text: "أبحث عن تقييمات إيجابية تقنعني أنها مفيدة حتى أستمر.", bias: "confirm" }
+        ]
+      },
+      {
+        q: "أمامك خياران ماليان: ربح مضمون بسيط، أو فرصة لربح أكبر مع احتمال خسارة بسيطة. أيهما تميل إليه؟",
+        options: [
+          { text: "الربح المضمون؛ فكرة الخسارة تزعجني أكثر من متعة الربح.", bias: "loss" },
+          { text: "أقيم القيمة المتوقعة لكلا الخيارين قبل القرار.", bias: "balanced" },
+          { text: "أتبع الخيار الذي يؤيده أكثر الأشخاص من حولي.", bias: "confirm" }
+        ]
+      },
+      {
+        q: "عندما تقرأ خبراً أو فكرة جديدة تخالف قناعتك الحالية، ما أول رد فعل تلقائي لديك؟",
+        options: [
+          { text: "أبحث فوراً عن دليل ينقضها أو يؤكد رأيي القديم.", bias: "confirm" },
+          { text: "أفكر: ماذا سأخسر لو كانت قناعتي القديمة خاطئة؟", bias: "loss" },
+          { text: "أقرأ الأدلة بهدوء وأعيد النظر في افتراضاتي.", bias: "balanced" }
+        ]
+      }
+    ];
+
+    const results = {
+      sunk: {
+        title: "التحيز الأقرب لنمطك: مغالطة التكلفة الغارقة",
+        desc: "تميل أحياناً للاستمرار في قرارات أو مشاريع بسبب ما بذلته فيها سابقاً، حتى لو تغيرت المعطيات. القاعدة العملية: قيّم كل قرار وكأنك تبدأه اليوم من الصفر."
+      },
+      confirm: {
+        title: "التحيز الأقرب لنمطك: التحيز التأكيدي",
+        desc: "يميل ذهنك للبحث عن المعلومات التي تدعم قناعاتك وتجاهل ما يعارضها. القاعدة العملية: قبل حسم أي قرار مهم، اطلب رأي شخص واحد يختلف معك في النظرة."
+      },
+      loss: {
+        title: "التحيز الأقرب لنمطك: نفور الخسارة",
+        desc: "ألم الخسارة المحتملة يؤثر في قراراتك أكثر من حافز المكسب المساوي لها. القاعدة العملية: اسأل نفسك: ما هو أسوأ سيناريو حقيقي، وهل أستطيع التعافي منه؟"
+      },
+      balanced: {
+        title: "نمط تفكير متوازن وتحليلي",
+        desc: "تظهر وعياً جيداً بالفصل بين العاطفة والقرار. لتعزيز هذا النمط، جرب توثيق أسباب قراراتك المهمة لمراجعتها بعد 3 أشهر."
+      }
+    };
+
+    let currentQ = 0;
+    let scores = { sunk: 0, confirm: 0, loss: 0, balanced: 0 };
+
+    function renderQuestion() {
+      const qData = questions[currentQ];
+      document.getElementById("quiz-progress").textContent = `السؤال ${currentQ + 1} من ${questions.length}`;
+      document.getElementById("quiz-question").textContent = qData.q;
+      const optionsEl = document.getElementById("quiz-options");
+      optionsEl.innerHTML = "";
+      qData.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-option";
+        btn.textContent = opt.text;
+        btn.onclick = () => selectOption(opt.bias);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectOption(bias) {
+      scores[bias]++;
+      currentQ++;
+      if (currentQ < questions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz-container").style.display = "none";
+      const resultEl = document.getElementById("quiz-result");
+      let topBias = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+      document.getElementById("result-title").textContent = results[topBias].title;
+      document.getElementById("result-desc").textContent = results[topBias].desc;
+      resultEl.style.display = "block";
+    }
+
+    function restartQuiz() {
+      currentQ = 0;
+      scores = { sunk: 0, confirm: 0, loss: 0, balanced: 0 };
+      document.getElementById("quiz-container").style.display = "block";
+      document.getElementById("quiz-result").style.display = "none";
+      renderQuestion();
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
