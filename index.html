@@ -43,19 +43,40 @@
         <div class="quiz-result" id="quiz-result" style="display: none;">
           <h3 id="result-title" style="margin-bottom: 8px; color: #0f4c5c;"></h3>
           <p id="result-desc" style="margin-bottom: 16px;"></p>
-          <button class="btn" type="button" onclick="restartQuiz()">إعادة الاختبار</button>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+            <a id="share-whatsapp-btn" class="btn" href="#" target="_blank" rel="noopener noreferrer">شارك نتيجتك على واتساب</a>
+            <button class="btn" type="button" onclick="restartQuiz()">إعادة الاختبار</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- قسم أحدث التحليلات (بطاقة واحدة فقط بدون تكرار) -->
+    <!-- قسم أحدث التحليلات -->
     <section style="margin-top: 32px;">
+      <h2 class="section-title">أحدث التحليلات</h2>
+
       <div class="card">
-        <h2 style="margin-bottom: 10px;">أحدث التحليلات</h2>
+        <h3 style="margin-bottom: 10px;">مغالطة التكلفة الغارقة</h3>
         <p style="color: var(--text-muted); margin-bottom: 16px;">
-          مغالطة التكلفة الغارقة: لماذا ندفع ثمناً إضافياً لحماية ما فات؟
+          لماذا ندفع ثمناً إضافياً لحماية ما فات؟
         </p>
         <a href="sunk-cost.html" class="btn">اقرأ المقال</a>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <h3 style="margin-bottom: 10px;">تأثير التثبيت (المرساة)</h3>
+        <p style="color: var(--text-muted); margin-bottom: 16px;">
+          لماذا يتحكم أول رقم تراه في قرارك الشرائي والتفاوضي؟
+        </p>
+        <a href="anchoring-bias.html" class="btn">اقرأ المقال</a>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <h3 style="margin-bottom: 10px;">انحياز التأكيد</h3>
+        <p style="color: var(--text-muted); margin-bottom: 16px;">
+          لماذا نبحث فقط عمّا يثبت أننا على حق ونتجاهل الأدلة المخالفة؟
+        </p>
+        <a href="confirmation-bias.html" class="btn">اقرأ المقال</a>
       </div>
     </section>
   </main>
@@ -153,6 +174,10 @@
         resultTitle.textContent = "تحيز مرتفع — الانطباعات تقود اختياراتك";
         resultDesc.textContent = "قد تدفع ثمناً إضافياً لحماية قرارات سابقة أو الاستجابة لعروض مضللة. خصص قاعدة بسيطة قبل كل قرار مهم: ما القرار الصحيح لو كنت أبدأ من الصفر؟";
       }
+
+      const shareText = `نتيجتي في مقياس التحيز الخفي على موقع أثر القرار: ${resultTitle.textContent}. جرّب المقياس خلال دقيقتين: https://atharalqarar.com/#quiz-section`;
+      document.getElementById("share-whatsapp-btn").href =
+        `https://wa.me/?text=${encodeURIComponent(shareText)}`;
     }
 
     function restartQuiz() {
@@ -165,10 +190,3 @@
   </script>
 </body>
 </html>
-      <div class="card" style="margin-top: 16px;">
-        <h2 style="margin-bottom: 10px;">تأثير التثبيت (المرساة)</h2>
-        <p style="color: var(--text-muted); margin-bottom: 16px;">
-          لماذا يتحكم أول رقم تراه في قرارك الشرائي والتفاوضي؟
-        </p>
-        <a href="anchoring-bias.html" class="btn">اقرأ المقال</a>
-      </div>
