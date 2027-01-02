@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>أثر القرار | منصة التحليل السلوكي وهندسة اتخاذ القرار</title>
-  <meta name="description" content="منصة تحليلية تفاعلية لتبسيط علم النفس السلوكي والتحيزات الإدراكية واتخاذ القرار اليومي.">
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="منصة تحليلية تفاعلية لتبسيط علم النفس السلوكي والتحيزات الإدراكية واتخاذ القرار اليومي." />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
   <header>
     <div class="container nav-wrapper">
       <a href="index.html" class="logo">أثر القرار</a>
@@ -20,21 +19,13 @@
       </nav>
     </div>
   </header>
-<section class="container" style="margin-top: 32px;">
-  <div class="card">
-    <a href="%D9%85%D8%AF%D9%88%D9%86%D8%A9/sunk-cost.html" class="btn">اقرأ المقال</a>
-
-    <p style="color: var(--text-muted); margin-bottom: 16px;">
-      مغالطة التكلفة الغارقة: لماذا ندفع ثمناً إضافياً لحماية ما فات؟
-    </p>
-    <a href="%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA/sunk-cost.html" class="btn">اقرأ المقال</a>
-  </div>
-</section>
 
   <section class="hero">
     <div class="container">
       <h1>افهم لماذا تختار ما تختاره</h1>
-      <p>نحوّل مفاهيم علم النفس السلوكي والتحيزات الإدراكية إلى شروحات بصرية واضحة وأدوات تفاعلية قصيرة تساعدك على اتخاذ قرارات يومية أكثر وعياً.</p>
+      <p>
+        نحوّل مفاهيم علم النفس السلوكي والتحيزات الإدراكية إلى شروحات بصرية واضحة وأدوات تفاعلية قصيرة تساعدك على اتخاذ قرارات يومية أكثر وعياً.
+      </p>
       <a href="#quiz-section" class="btn">ابدأ مقياس التحيز الخفي (دقيقتان)</a>
     </div>
   </section>
@@ -57,36 +48,14 @@
       </div>
     </section>
 
-    <!-- أحدث المقالات -->
-    <section>
-      <h2 class="section-title">أبرز التحليلات السلوكية</h2>
-      <div class="grid-articles">
-        <article class="article-card">
-          <div>
-            <span class="tag">أخطاء التفكير</span>
-            <h3>لماذا نتمسك بقرارات خاطئة؟ شرح عملي لمغالطة التكلفة الغارقة</h3>
-            <p>كيف يدفعنا ما أنفقناه من وقت أو مال في الماضي إلى الاستمرار في خيارات لا تخدم مستقبلنا.</p>
-          </div>
-          <a href="#">قراءة التحليل ←</a>
-        </article>
-
-        <article class="article-card">
-          <div>
-            <span class="tag">اتخاذ القرار</span>
-            <h3>قاعدة الـ 10/10/10 لاتخاذ قرارات أقل ندماً في العمل والبيت</h3>
-            <p>إطار ذهني بسيط يخرجك من ضغط اللحظة لتقييم أثر خياراتك بعد دقائق، أشهر، وسنوات.</p>
-          </div>
-          <a href="#">قراءة التحليل ←</a>
-        </article>
-
-        <article class="article-card">
-          <div>
-            <span class="tag">علم نفس العادات</span>
-            <h3>هندسة البيئة: كيف تغير سلوكك دون الاعتماد على الإرادة وحدها</h3>
-            <p>تعديلات بسيطة في محيطك اليومي تقلل الاحتكاك أمام العادات الجيدة وتزيده أمام المشتتات.</p>
-          </div>
-          <a href="#">قراءة التحليل ←</a>
-        </article>
+    <!-- قسم أحدث التحليلات (بطاقة واحدة فقط بدون تكرار) -->
+    <section style="margin-top: 32px;">
+      <div class="card">
+        <h2 style="margin-bottom: 10px;">أحدث التحليلات</h2>
+        <p style="color: var(--text-muted); margin-bottom: 16px;">
+          مغالطة التكلفة الغارقة: لماذا ندفع ثمناً إضافياً لحماية ما فات؟
+        </p>
+        <a href="%D9%85%D8%AF%D9%88%D9%86%D8%A9/sunk-cost.html" class="btn">اقرأ المقال</a>
       </div>
     </section>
   </main>
@@ -101,100 +70,5 @@
       <p>© 2027 أثر القرار. جميع الحقوق محفوظة.</p>
     </div>
   </footer>
-
-  <script>
-    const questions = [
-      {
-        q: "اشتريت دورة تدريبية مدفوعة، وبعد ساعتين أدركت أنها مملة ولا تضيف لك جديداً. ماذا تفعل؟",
-        options: [
-          { text: "أكملها للنهاية لأنني دفعت ثمنها ولا أريد خسارة المال.", bias: "sunk" },
-          { text: "أتوقف فوراً وأستثمر وقتي في مصدر أفضل.", bias: "balanced" },
-          { text: "أبحث عن تقييمات إيجابية تقنعني أنها مفيدة حتى أستمر.", bias: "confirm" }
-        ]
-      },
-      {
-        q: "أمامك خياران ماليان: ربح مضمون بسيط، أو فرصة لربح أكبر مع احتمال خسارة بسيطة. أيهما تميل إليه؟",
-        options: [
-          { text: "الربح المضمون؛ فكرة الخسارة تزعجني أكثر من متعة الربح.", bias: "loss" },
-          { text: "أقيم القيمة المتوقعة لكلا الخيارين قبل القرار.", bias: "balanced" },
-          { text: "أتبع الخيار الذي يؤيده أكثر الأشخاص من حولي.", bias: "confirm" }
-        ]
-      },
-      {
-        q: "عندما تقرأ خبراً أو فكرة جديدة تخالف قناعتك الحالية، ما أول رد فعل تلقائي لديك؟",
-        options: [
-          { text: "أبحث فوراً عن دليل ينقضها أو يؤكد رأيي القديم.", bias: "confirm" },
-          { text: "أفكر: ماذا سأخسر لو كانت قناعتي القديمة خاطئة؟", bias: "loss" },
-          { text: "أقرأ الأدلة بهدوء وأعيد النظر في افتراضاتي.", bias: "balanced" }
-        ]
-      }
-    ];
-
-    const results = {
-      sunk: {
-        title: "التحيز الأقرب لنمطك: مغالطة التكلفة الغارقة",
-        desc: "تميل أحياناً للاستمرار في قرارات أو مشاريع بسبب ما بذلته فيها سابقاً، حتى لو تغيرت المعطيات. القاعدة العملية: قيّم كل قرار وكأنك تبدأه اليوم من الصفر."
-      },
-      confirm: {
-        title: "التحيز الأقرب لنمطك: التحيز التأكيدي",
-        desc: "يميل ذهنك للبحث عن المعلومات التي تدعم قناعاتك وتجاهل ما يعارضها. القاعدة العملية: قبل حسم أي قرار مهم، اطلب رأي شخص واحد يختلف معك في النظرة."
-      },
-      loss: {
-        title: "التحيز الأقرب لنمطك: نفور الخسارة",
-        desc: "ألم الخسارة المحتملة يؤثر في قراراتك أكثر من حافز المكسب المساوي لها. القاعدة العملية: اسأل نفسك: ما هو أسوأ سيناريو حقيقي، وهل أستطيع التعافي منه؟"
-      },
-      balanced: {
-        title: "نمط تفكير متوازن وتحليلي",
-        desc: "تظهر وعياً جيداً بالفصل بين العاطفة والقرار. لتعزيز هذا النمط، جرب توثيق أسباب قراراتك المهمة لمراجعتها بعد 3 أشهر."
-      }
-    };
-
-    let currentQ = 0;
-    let scores = { sunk: 0, confirm: 0, loss: 0, balanced: 0 };
-
-    function renderQuestion() {
-      const qData = questions[currentQ];
-      document.getElementById("quiz-progress").textContent = `السؤال ${currentQ + 1} من ${questions.length}`;
-      document.getElementById("quiz-question").textContent = qData.q;
-      const optionsEl = document.getElementById("quiz-options");
-      optionsEl.innerHTML = "";
-      qData.options.forEach(opt => {
-        const btn = document.createElement("button");
-        btn.className = "quiz-option";
-        btn.textContent = opt.text;
-        btn.onclick = () => selectOption(opt.bias);
-        optionsEl.appendChild(btn);
-      });
-    }
-
-    function selectOption(bias) {
-      scores[bias]++;
-      currentQ++;
-      if (currentQ < questions.length) {
-        renderQuestion();
-      } else {
-        showResult();
-      }
-    }
-
-    function showResult() {
-      document.getElementById("quiz-container").style.display = "none";
-      const resultEl = document.getElementById("quiz-result");
-      let topBias = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
-      document.getElementById("result-title").textContent = results[topBias].title;
-      document.getElementById("result-desc").textContent = results[topBias].desc;
-      resultEl.style.display = "block";
-    }
-
-    function restartQuiz() {
-      currentQ = 0;
-      scores = { sunk: 0, confirm: 0, loss: 0, balanced: 0 };
-      document.getElementById("quiz-container").style.display = "block";
-      document.getElementById("quiz-result").style.display = "none";
-      renderQuestion();
-    }
-
-    renderQuestion();
-  </script>
 </body>
 </html>
