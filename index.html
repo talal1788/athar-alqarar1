@@ -40,10 +40,10 @@
           <div class="quiz-question" id="quiz-question"></div>
           <div class="quiz-options" id="quiz-options"></div>
         </div>
-        <div class="quiz-result" id="quiz-result">
+        <div class="quiz-result" id="quiz-result" style="display: none;">
           <h3 id="result-title" style="margin-bottom: 8px; color: #0f4c5c;"></h3>
           <p id="result-desc" style="margin-bottom: 16px;"></p>
-          <button class="btn" onclick="restartQuiz()">إعادة الاختبار</button>
+          <button class="btn" type="button" onclick="restartQuiz()">إعادة الاختبار</button>
         </div>
       </div>
     </section>
@@ -55,7 +55,7 @@
         <p style="color: var(--text-muted); margin-bottom: 16px;">
           مغالطة التكلفة الغارقة: لماذا ندفع ثمناً إضافياً لحماية ما فات؟
         </p>
-        <a href="%D9%85%D8%AF%D9%88%D9%86%D8%A9/sunk-cost.html" class="btn">اقرأ المقال</a>
+        <a href="sunk-cost.html" class="btn">اقرأ المقال</a>
       </div>
     </section>
   </main>
@@ -70,5 +70,98 @@
       <p>© 2027 أثر القرار. جميع الحقوق محفوظة.</p>
     </div>
   </footer>
+
+  <script>
+    const quizQuestions = [
+      {
+        question: "عندما تستثمر وقتاً طويلاً في خطة لا تحقق نتيجة، ما رد الفعل الذي يغلب عليك؟",
+        options: [
+          { text: "الاستمرار لمحاولة تعويض ما فات", score: 2 },
+          { text: "إعادة تقييم الخطة بناءً على النتائج القادمة فقط", score: 0 },
+          { text: "منحها مهلة قصيرة إضافية قبل التوقف", score: 1 }
+        ]
+      },
+      {
+        question: "عند شراء منتج بسعر 500 ريال كان سعره السابق 900 ريال، ما الذي يؤثر في قرارك أكثر؟",
+        options: [
+          { text: "حجم الخصم مقارنة بالسعر السابق", score: 2 },
+          { text: "مدى ملاءمة السعر الحالي لقيمة المنتج لي", score: 0 },
+          { text: "مقارنة سريعة مع منتج أو اثنين فقط", score: 1 }
+        ]
+      },
+      {
+        question: "عندما تقرأ رأياً يخالف قناعة راسخة لديك حول قرار مهم، ماذا تفعل غالباً؟",
+        options: [
+          { text: "أبحث سريعاً عمّا يدعم رأيي الأصلي", score: 2 },
+          { text: "أختبر الحجة المخالفة بموضوعية قبل الحسم", score: 0 },
+          { text: "أستمع لها لكنني أتمسك بانطباعي الأول", score: 1 }
+        ]
+      }
+    ];
+
+    let currentQuestion = 0;
+    let totalScore = 0;
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizProgress = document.getElementById("quiz-progress");
+    const quizQuestion = document.getElementById("quiz-question");
+    const quizOptions = document.getElementById("quiz-options");
+    const quizResult = document.getElementById("quiz-result");
+    const resultTitle = document.getElementById("result-title");
+    const resultDesc = document.getElementById("result-desc");
+
+    function renderQuestion() {
+      const q = quizQuestions[currentQuestion];
+      quizContainer.style.display = "block";
+      quizResult.style.display = "none";
+      quizProgress.textContent = `السؤال ${currentQuestion + 1} من ${quizQuestions.length}`;
+      quizQuestion.textContent = q.question;
+      quizOptions.innerHTML = "";
+
+      q.options.forEach((option) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "quiz-option";
+        button.textContent = option.text;
+        button.addEventListener("click", () => selectOption(option.score));
+        quizOptions.appendChild(button);
+      });
+    }
+
+    function selectOption(score) {
+      totalScore += score;
+      currentQuestion += 1;
+
+      if (currentQuestion < quizQuestions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      quizContainer.style.display = "none";
+      quizResult.style.display = "block";
+
+      if (totalScore <= 1) {
+        resultTitle.textContent = "تحيز منخفض — قراراتك تحليلية وواعية";
+        resultDesc.textContent = "تميل إلى فصل قراراتك القادمة عن الضغوط النفسية السابقة والأرقام المرجعية المضللة. حافظ على مراجعة افتراضاتك في القرارات الكبيرة.";
+      } else if (totalScore <= 3) {
+        resultTitle.textContent = "تحيز متوسط — انتبه للإشارات الخفية";
+        resultDesc.textContent = "تدرك أساسيات القرار المنطقي، لكن بعض التحيزات مثل التكلفة الغارقة أو التثبيت السعري قد تتسلل تحت الضغط أو ضيق الوقت.";
+      } else {
+        resultTitle.textContent = "تحيز مرتفع — الانطباعات تقود اختياراتك";
+        resultDesc.textContent = "قد تدفع ثمناً إضافياً لحماية قرارات سابقة أو الاستجابة لعروض مضللة. خصص قاعدة بسيطة قبل كل قرار مهم: ما القرار الصحيح لو كنت أبدأ من الصفر؟";
+      }
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      totalScore = 0;
+      renderQuestion();
+    }
+
+    renderQuestion();
+  </script>
 </body>
 </html>
